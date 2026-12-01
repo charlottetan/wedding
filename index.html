@@ -638,6 +638,44 @@ a.maplink:not(:only-child) { display: inline; padding: 0; }
 .nav .subnav ul a { display: inline; padding: 0; font-size: 11px; }
 .rsvp + .rsvp { margin-top: 24px; }
 .rsvp h3 { margin: 0 0 12px; font-family: var(--display); font-weight: 600; font-size: 1.35rem; color: var(--plum); }
+/* Photos: guest uploads and gallery */
+.ph-form { max-width: 46rem; display: grid; gap: 14px; }
+.ph-fields { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.ph-fields label { display: grid; gap: 5px; font-size: 14.5px; color: var(--plum-soft); }
+.ph-fields input, .ph-fields textarea { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 2px; background: #fff; color: var(--plum); width: 100%; }
+.ph-fields textarea { min-height: 4.2em; resize: vertical; }
+.ph-pick { display: block; margin: 0; padding: 20px 26px; text-align: center; background: var(--plum); color: var(--paper); font-size: 14px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; border-radius: 3px; cursor: pointer; }
+.ph-pick:hover, .ph-pick:focus-within { background: var(--orchid); }
+.ph-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ph-ev { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14.5px; color: var(--plum-soft); }
+.ph-queue { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 46rem; }
+.ph-queue li { background: rgba(255,255,255,.6); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px; font-size: 14.5px; }
+.ph-queue .n { font-weight: 500; overflow-wrap: anywhere; }
+.ph-queue progress { display: block; width: 100%; height: 6px; margin: 7px 0 5px; accent-color: var(--orchid); }
+.ph-queue .s { color: var(--plum-soft); }
+.ph-queue .ok { color: #2f6b45; } .ph-queue .bad { color: #a12a2a; }
+.ph-h { margin: clamp(30px, 5vw, 46px) 0 14px; font-family: var(--display); font-weight: 600; font-size: 1.6rem; color: var(--plum); }
+.ph-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+@media (max-width: 480px) { .ph-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; } }
+.ph-grid li { position: relative; aspect-ratio: 1; background: rgba(220,193,227,.35); border-radius: 2px; overflow: hidden; }
+.ph-grid button.t { all: unset; display: block; width: 100%; height: 100%; cursor: pointer; }
+.ph-grid button.t:focus-visible { outline: 3px solid var(--orchid); outline-offset: -3px; }
+.ph-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph-grid .ph-blank { display: grid; place-items: center; width: 100%; height: 100%; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--plum-soft); }
+.ph-grid .vid::after { content: ""; position: absolute; left: 8px; bottom: 8px; width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #fff; filter: drop-shadow(0 0 3px rgba(0,0,0,.6)); pointer-events: none; }
+.ph-grid .who { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 5px; font-size: 12px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.55)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.ph-grid .vid .who { padding-left: 26px; }
+.ph-grid .rm { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }
+.ph-empty { font-size: 14.5px; color: var(--plum-soft); margin: 0; }
+.ph-more { margin-top: 18px; }
+.ph-more .btn { border: 0; cursor: pointer; font-family: inherit; }
+.ph-more .btn[hidden] { display: none; }
+.ph-box { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+.ph-box::backdrop { background: rgba(20, 10, 22, .92); }
+.ph-box .in { width: 100%; height: 100%; display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 12px; }
+.ph-box img, .ph-box video { max-width: 100%; max-height: calc(100vh - 90px); object-fit: contain; }
+.ph-box .bar { display: flex; gap: 22px; align-items: center; padding: 12px 4px 4px; color: #fff; font-size: 14px; }
+.ph-box .bar a, .ph-box .bar button { color: #fff; font: inherit; background: none; border: 0; padding: 6px 0; text-decoration: underline; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -693,6 +731,7 @@ a.maplink:not(:only-child) { display: inline; padding: 0; }
       <li><a href="#our-story">Our story</a></li>
       <li><a href="#singapore" data-city="sg">Singapore</a></li>
       <li><a href="#seattle" data-city="sea">Seattle</a></li>
+      <li><a href="#photos" data-city="ph">Photos</a></li>
       <li><a href="#registry">Registry</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
@@ -701,6 +740,7 @@ a.maplink:not(:only-child) { display: inline; padding: 0; }
   <div class="subnav" data-city="sg" hidden><ul><li><a href="#singapore">The day</a></li><li><a href="#travel">Travel</a></li><li><a href="#eat">Eat</a></li><li><a href="#things-to-do">Do</a></li></ul></div>
   <div class="subnav" data-city="sea" hidden><ul><li><a href="#seattle">The evening</a></li><li><a href="#seattle-travel">Travel</a></li><li><a href="#seattle-eat">Eat</a></li><li><a href="#seattle-do">Do</a></li></ul>
   </div>
+  <div class="subnav" data-city="ph" hidden><ul><li><a href="#photos">Add yours</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
 </nav>
 
 <header class="hero wrap" data-page="home">
@@ -1187,6 +1227,47 @@ a.maplink:not(:only-child) { display: inline; padding: 0; }
   </div>
 </section>
 
+<section id="photos" data-page="photos">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Wedding photos</h2>
+        <p class="sub">Took a photo or a video? We would love to have it. Add yours here, straight from your phone. No app and no sign-in.</p>
+      </div>
+    </div>
+    <div class="ph-form">
+      <div class="ph-ev" role="group" aria-label="Which celebration are these from?"><span>These are from</span><button type="button" class="reg-cat" data-ph-ev="sg" aria-pressed="false">Singapore</button><button type="button" class="reg-cat" data-ph-ev="sea" aria-pressed="false">Seattle</button></div>
+      <div class="ph-fields">
+        <label>Your name (optional)<input type="text" id="ph-name" maxlength="80" autocomplete="name"></label>
+        <label>A note for us (optional)<textarea id="ph-note" maxlength="1000"></textarea></label>
+      </div>
+      <label class="ph-pick">Add photos &amp; videos<input type="file" id="ph-pick" multiple accept="image/*,video/*"></label>
+      <p class="small" style="margin: 0">You can choose several at once. Please keep this page open until everything says <em>Added</em>. If your connection drops, uploads pick up where they left off. Each file can be up to <span id="ph-max">50 MB</span>.</p>
+    </div>
+    <ul class="ph-queue" id="ph-queue" aria-live="polite" style="margin-top: 16px"></ul>
+    <h3 class="ph-h">Yours</h3>
+    <p class="ph-empty" id="ph-mine-empty">What you add from this phone will show up here.</p>
+    <ul class="ph-grid" id="ph-mine"></ul>
+    <p style="margin-top: 26px"><a class="btn" href="#gallery">See everyone&rsquo;s photos</a></p>
+  </div>
+</section>
+
+<section id="gallery" data-page="gallery">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Gallery</h2>
+        <p class="sub">Photos and videos from our guests. <a href="#photos">Add yours</a>.</p>
+      </div>
+    </div>
+    <div class="reg-cats" role="group" aria-label="Show a celebration" style="margin: 0 0 16px"><button type="button" class="reg-cat" data-ph-f="" aria-pressed="true">All</button><button type="button" class="reg-cat" data-ph-f="sg" aria-pressed="false">Singapore</button><button type="button" class="reg-cat" data-ph-f="sea" aria-pressed="false">Seattle</button></div>
+    <p class="ph-empty" id="ph-gal-empty">Loading&hellip;</p>
+    <ul class="ph-grid" id="ph-gal"></ul>
+    <p class="ph-more"><button type="button" class="btn" id="ph-gal-more" hidden>Show more</button></p>
+  </div>
+</section>
+<dialog class="ph-box" id="ph-box" aria-label="Photo"><div class="in"><div id="ph-box-media"></div><div class="bar"><span id="ph-box-who"></span><a id="ph-box-open" href="#" target="_blank" rel="noopener">Open original</a><button type="button" id="ph-box-close">Close</button></div></div></dialog>
+
 <section id="registry" data-page="registry">
   <div class="wrap">
     <div class="head">
@@ -1377,9 +1458,9 @@ var RSVP_URL = "https://airtable.com/appozKSLZsYTBl67L/paggfO0ZA5Hy0mhjy/form";
   var pages = document.querySelectorAll("[data-page]");
   var navLinks = document.querySelectorAll(".nav a");
   var close = document.querySelector("section.close");
-  var order = ["home","our-story","singapore","travel","eat","things-to-do","seattle","seattle-travel","seattle-eat","seattle-do","registry","faq","rsvp"];
-  var names = {home:"Home","singapore":"Singapore","seattle":"Seattle","travel":"Singapore: Travel","things-to-do":"Singapore: Do","eat":"Singapore: Eat","faq":"FAQ","registry":"Registry","our-story":"Our story","rsvp":"RSVP","seattle-travel":"Seattle: Travel","seattle-eat":"Seattle: Eat","seattle-do":"Seattle: Do"};
-  var city = {"singapore":"sg","travel":"sg","eat":"sg","things-to-do":"sg","seattle":"sea","seattle-travel":"sea","seattle-eat":"sea","seattle-do":"sea"};
+  var order = ["home","our-story","singapore","travel","eat","things-to-do","seattle","seattle-travel","seattle-eat","seattle-do","photos","gallery","registry","faq","rsvp"];
+  var names = {home:"Home","singapore":"Singapore","seattle":"Seattle","travel":"Singapore: Travel","things-to-do":"Singapore: Do","eat":"Singapore: Eat","faq":"FAQ","registry":"Registry","our-story":"Our story","rsvp":"RSVP","seattle-travel":"Seattle: Travel","seattle-eat":"Seattle: Eat","seattle-do":"Seattle: Do","photos":"Photos","gallery":"Photos: Gallery"};
+  var city = {"singapore":"sg","travel":"sg","eat":"sg","things-to-do":"sg","seattle":"sea","seattle-travel":"sea","seattle-eat":"sea","seattle-do":"sea","photos":"ph","gallery":"ph"};
   var subnavs = document.querySelectorAll(".subnav");
   // previous / next links at the bottom of each page
   order.forEach(function (v, k) {
@@ -1589,6 +1670,254 @@ var RSVP_URL = "https://airtable.com/appozKSLZsYTBl67L/paggfO0ZA5Hy0mhjy/form";
   });
   function maybeLoad() { if (document.body.getAttribute("data-view") === "registry" && !loaded) load(); }
   window.addEventListener("hashchange", maybeLoad);
+  maybeLoad();
+})();
+
+// Photos: guests add photos and videos, see their own, and browse the gallery.
+// Files go to the Supabase storage bucket "wedding-photos" (Remy project) with resumable (tus) uploads; each file is named by its
+// SHA-256, so the same file is only stored once. Rows live in the wedding_photos table, which is closed to the public key: the page
+// only calls the photos_* functions. To take something out of the gallery, set hidden = true on its row.
+// QR codes: https://charlotteandpreston.com/?e=sg#photos (Singapore) and https://charlotteandpreston.com/?e=sea#photos (Seattle).
+(function () {
+  var SB = "https://ridfiuzmxccenfcvlxbz.supabase.co";
+  var KEY = "sb_publishable_mJJV6-r7bI0qty9xZTTewg_fJQNzoXJ";
+  var BUCKET = "wedding-photos";
+  var MAX = 50 * 1024 * 1024; // per-file limit; must match the bucket's limit (50 MB is the Supabase Free plan ceiling)
+  var pick = document.getElementById("ph-pick");
+  if (!pick) return;
+  var queue = document.getElementById("ph-queue"), mineEl = document.getElementById("ph-mine"), mineEmpty = document.getElementById("ph-mine-empty");
+  var galEl = document.getElementById("ph-gal"), galEmpty = document.getElementById("ph-gal-empty"), galMore = document.getElementById("ph-gal-more");
+  var nameIn = document.getElementById("ph-name"), noteIn = document.getElementById("ph-note");
+  var box = document.getElementById("ph-box"), boxMedia = document.getElementById("ph-box-media"), boxWho = document.getElementById("ph-box-who"), boxOpen = document.getElementById("ph-box-open");
+  document.getElementById("ph-max").textContent = Math.round(MAX / 1048576) + " MB";
+
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+    var h = hex(b); return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+  function hex(buf) { var a = new Uint8Array(buf), s = ""; for (var i = 0; i < a.length; i++) s += (a[i] < 16 ? "0" : "") + a[i].toString(16); return s; }
+  function mb(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toFixed(1) + " MB"; }
+  function pub(p) { return SB + "/storage/v1/object/public/" + BUCKET + "/" + encodeURI(p); }
+  function rpc(fn, body) {
+    return fetch(SB + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.message || "Something went wrong"); return j; }); });
+  }
+  var device = get("cp-photos-device"); if (!device) { device = uuid(); put("cp-photos-device", device); }
+  nameIn.value = get("cp-photos-name") || "";
+  nameIn.addEventListener("change", function () { put("cp-photos-name", nameIn.value); });
+
+  // Which celebration: the QR code's ?e= wins, then the last choice on this phone, then the calendar.
+  var ev = (/[?&]e=(sg|sea)\b/.exec(location.search) || [])[1] || get("cp-photos-event") || (Date.now() < Date.UTC(2027, 3, 1) ? "sg" : "sea");
+  var evBtns = document.querySelectorAll("[data-ph-ev]");
+  function setEv(v) { ev = v; put("cp-photos-event", v); for (var i = 0; i < evBtns.length; i++) evBtns[i].setAttribute("aria-pressed", evBtns[i].getAttribute("data-ph-ev") === v ? "true" : "false"); }
+  for (var i = 0; i < evBtns.length; i++) evBtns[i].addEventListener("click", function () { setEv(this.getAttribute("data-ph-ev")); });
+  setEv(ev);
+
+  // Keep the screen awake while uploads run.
+  var lock = null, active = 0;
+  function wake() { if (active > 0 && !lock && navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { lock = l; l.addEventListener("release", function () { lock = null; }); }).catch(function () {}); }
+  function rest() { if (active === 0 && lock) { lock.release().catch(function () {}); lock = null; } }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") wake(); });
+  window.addEventListener("beforeunload", function (e) { if (active > 0) { e.preventDefault(); e.returnValue = ""; } });
+
+  var tusReady = null;
+  function loadTus() {
+    if (!tusReady) tusReady = new Promise(function (ok, no) {
+      var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js";
+      s.onload = function () { ok(); }; s.onerror = function () { tusReady = null; no(new Error("Could not load the uploader. Check your connection and try again.")); };
+      document.head.appendChild(s);
+    });
+    return tusReady;
+  }
+
+  function kindOf(f) {
+    if (/^image\//.test(f.type)) return "image";
+    if (/^video\//.test(f.type)) return "video";
+    var x = extOf(f);
+    if (/^(jpe?g|png|heic|heif|webp|gif|avif)$/.test(x)) return "image";
+    if (/^(mp4|mov|m4v|webm|3gp|mkv)$/.test(x)) return "video";
+    return null;
+  }
+  function extOf(f) { var m = /\.([A-Za-z0-9]{1,5})$/.exec(f.name || ""); if (m) return m[1].toLowerCase(); m = /\/([a-z0-9]{1,5})$/.exec(f.type || ""); return m ? m[1] : "bin"; }
+  // Small files are hashed whole. Large ones are hashed from their size plus three 8 MB samples, which is plenty to tell media files apart.
+  function hashOf(f) {
+    var CH = 8 * 1024 * 1024, parts;
+    if (f.size <= 64 * 1024 * 1024) parts = [f];
+    else { var mid = Math.floor(f.size / 2) - CH / 2; parts = [new Blob([String(f.size)]), f.slice(0, CH), f.slice(mid, mid + CH), f.slice(f.size - CH)]; }
+    return new Blob(parts).arrayBuffer().then(function (b) { return crypto.subtle.digest("SHA-256", b); }).then(hex);
+  }
+  // A small JPEG for the grids. Returns null when the browser cannot decode the file (the tile then shows a placeholder).
+  function thumbOf(f, kind) {
+    return new Promise(function (done) {
+      var url = URL.createObjectURL(f), finished = false, el;
+      function end(blob) { if (finished) return; finished = true; clearTimeout(timer); URL.revokeObjectURL(url); if (el && el.tagName === "VIDEO") { el.removeAttribute("src"); el.load(); } done(blob || null); }
+      var timer = setTimeout(function () { end(null); }, 12000);
+      function draw(w, h) {
+        try {
+          if (!w || !h) return end(null);
+          var k = Math.min(1, 720 / Math.max(w, h)), c = document.createElement("canvas");
+          c.width = Math.round(w * k); c.height = Math.round(h * k);
+          c.getContext("2d").drawImage(el, 0, 0, c.width, c.height);
+          c.toBlob(function (b) { end(b); }, "image/jpeg", .8);
+        } catch (e) { end(null); }
+      }
+      if (kind === "image") {
+        el = new Image(); el.onload = function () { draw(el.naturalWidth, el.naturalHeight); }; el.onerror = function () { end(null); }; el.src = url;
+      } else {
+        el = document.createElement("video"); el.muted = true; el.playsInline = true; el.preload = "auto";
+        el.onloadeddata = function () { try { el.currentTime = Math.min(1, (el.duration || 2) / 2); } catch (e) { end(null); } };
+        el.onseeked = function () { draw(el.videoWidth, el.videoHeight); };
+        el.onerror = function () { end(null); };
+        el.src = url;
+      }
+    });
+  }
+  function putThumb(path, blob) {
+    return fetch(SB + "/storage/v1/object/" + BUCKET + "/" + path, { method: "POST", headers: { apikey: KEY, authorization: "Bearer " + KEY, "Content-Type": "image/jpeg", "cache-control": "max-age=31536000" }, body: blob })
+      .then(function () {}, function () {}); // a missing thumbnail is fine; an existing one answers "Duplicate"
+  }
+  function tusSend(f, path, onProgress) {
+    return new Promise(function (ok, no) {
+      var up = new tus.Upload(f, {
+        endpoint: SB + "/storage/v1/upload/resumable",
+        retryDelays: [0, 1000, 3000, 5000, 10000, 20000, 30000],
+        headers: { authorization: "Bearer " + KEY, apikey: KEY },
+        uploadDataDuringCreation: true, removeFingerprintOnSuccess: true,
+        chunkSize: 6 * 1024 * 1024, // Supabase requires exactly 6 MB chunks
+        metadata: { bucketName: BUCKET, objectName: path, contentType: f.type || "application/octet-stream", cacheControl: "31536000" },
+        onShouldRetry: function (e) { var st = e.originalResponse ? e.originalResponse.getStatus() : 0; return !(st >= 400 && st < 500 && st !== 423); }, // 409 means the file is already here
+        onProgress: onProgress,
+        onSuccess: function () { ok("sent"); },
+        onError: function (e) {
+          var st = e.originalResponse ? e.originalResponse.getStatus() : 0;
+          if (st === 409) ok("dup"); else no(new Error(st === 413 ? "This file is too large." : st ? "Upload failed (" + st + ")." : "Connection lost. Choose the file again to pick up where it left off."));
+        }
+      });
+      up.findPreviousUploads().then(function (prev) { if (prev.length) up.resumeFromPreviousUpload(prev[0]); up.start(); }, function () { up.start(); });
+    });
+  }
+
+  var waiting = [], running = 0;
+  function row(f) {
+    var li = document.createElement("li"), n = document.createElement("div"), p = document.createElement("progress"), s = document.createElement("div");
+    n.className = "n"; n.textContent = (f.name || "File") + " · " + mb(f.size); p.max = 1; p.value = 0; s.className = "s"; s.textContent = "Waiting…";
+    li.appendChild(n); li.appendChild(p); li.appendChild(s); queue.insertBefore(li, queue.firstChild);
+    return { set: function (t, c) { s.textContent = t; s.className = "s" + (c ? " " + c : ""); }, bar: function (v) { p.value = v; }, done: function () { p.hidden = true; } };
+  }
+  function next() {
+    while (running < 2 && waiting.length) { running++; one(waiting.shift()); }
+  }
+  function one(job) {
+    var f = job.f, ui = job.ui, kind = kindOf(f), path, thumbPath, sent;
+    active++; wake();
+    function finish(text, cls) { ui.done(); ui.set(text, cls); active--; running--; rest(); next(); }
+    if (!kind) return finish("Not a photo or video, so it was skipped.", "bad");
+    if (f.size < 1024) return finish("This file looks empty. Please choose it again.", "bad");
+    if (f.size > MAX) return finish("Too large (" + mb(f.size) + "). The limit is " + mb(MAX) + " for now.", "bad");
+    ui.set("Getting ready…");
+    Promise.all([hashOf(f), loadTus()]).then(function (r) {
+      path = "o/" + r[0] + "." + extOf(f); thumbPath = "t/" + r[0] + ".jpg";
+      // Already uploaded (by anyone)? Then there is nothing to send.
+      return fetch(pub(path), { method: "HEAD", cache: "no-store" }).then(function (h) { return h.ok; }, function () { return false; });
+    }).then(function (have) {
+      if (have) return "dup";
+      ui.set("Uploading…");
+      return tusSend(f, path, function (a, b) { ui.bar(a / b); ui.set("Uploading… " + mb(a) + " of " + mb(b)); });
+    }).then(function (how) {
+      sent = how; ui.bar(1); ui.set("Finishing…");
+      return thumbOf(f, kind);
+    }).then(function (blob) {
+      return blob ? putThumb(thumbPath, blob) : null;
+    }).then(function () {
+      return rpc("photos_add", { p_device: device, p_path: path, p_thumb: thumbPath, p_kind: kind, p_event: ev, p_name: nameIn.value, p_note: noteIn.value });
+    }).then(function (res) {
+      finish(res === "exists" ? "Someone already added this one." : sent === "dup" ? "Already added." : "Added", "ok");
+      loadMine(); galStale = true;
+    }).catch(function (e) { finish(e && e.message || "Something went wrong.", "bad"); });
+  }
+  pick.addEventListener("change", function () {
+    put("cp-photos-name", nameIn.value);
+    for (var i = 0; i < pick.files.length; i++) waiting.push({ f: pick.files[i], ui: row(pick.files[i]) });
+    pick.value = ""; next();
+  });
+
+  // Grids
+  function tile(it, opts) {
+    var li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.className = "t"; b.setAttribute("aria-label", (it.kind === "video" ? "Video" : "Photo") + (it.name ? " from " + it.name : ""));
+    if (it.kind === "video") li.className = "vid";
+    if (it.thumb) { var im = document.createElement("img"); im.loading = "lazy"; im.decoding = "async"; im.alt = ""; im.src = pub(it.thumb); im.onerror = function () { b.replaceChild(blank(it), im); }; b.appendChild(im); }
+    else b.appendChild(blank(it));
+    b.addEventListener("click", function () { open(it); });
+    li.appendChild(b);
+    if (opts.who && it.name) { var w = document.createElement("span"); w.className = "who"; w.textContent = it.name; li.appendChild(w); }
+    if (opts.remove) {
+      var r = document.createElement("button"); r.type = "button"; r.className = "rm"; r.textContent = "×"; r.setAttribute("aria-label", "Remove");
+      r.addEventListener("click", function () {
+        if (r.getAttribute("data-sure") !== "1") { r.setAttribute("data-sure", "1"); r.textContent = "?"; r.setAttribute("aria-label", "Tap again to remove"); setTimeout(function () { r.removeAttribute("data-sure"); r.textContent = "×"; r.setAttribute("aria-label", "Remove"); }, 3000); return; }
+        r.disabled = true;
+        rpc("photos_remove", { p_device: device, p_id: it.id }).then(function () { li.remove(); mineEmpty.hidden = mineEl.children.length > 0; galStale = true; }, function () { r.disabled = false; });
+      });
+      li.appendChild(r);
+    }
+    return li;
+  }
+  function blank(it) { var d = document.createElement("span"); d.className = "ph-blank"; d.textContent = it.kind === "video" ? "Video" : "Photo"; return d; }
+  function open(it) {
+    boxMedia.textContent = "";
+    var el;
+    if (it.kind === "video") { el = document.createElement("video"); el.controls = true; el.playsInline = true; el.preload = "metadata"; if (it.thumb) el.poster = pub(it.thumb); }
+    else { el = document.createElement("img"); el.alt = ""; el.onerror = function () { if (it.thumb && el.src !== pub(it.thumb)) el.src = pub(it.thumb); }; }
+    el.src = pub(it.path);
+    boxMedia.appendChild(el);
+    boxWho.textContent = it.name || "";
+    boxOpen.href = pub(it.path);
+    if (box.showModal) box.showModal(); else box.setAttribute("open", "");
+  }
+  function shut() { boxMedia.textContent = ""; if (box.close) box.close(); else box.removeAttribute("open"); }
+  document.getElementById("ph-box-close").addEventListener("click", shut);
+  box.addEventListener("click", function (e) { if (e.target === box || e.target.className === "in") shut(); });
+  box.addEventListener("close", function () { boxMedia.textContent = ""; });
+
+  function loadMine() {
+    rpc("photos_mine", { p_device: device }).then(function (items) {
+      mineEl.textContent = "";
+      for (var i = 0; i < items.length; i++) mineEl.appendChild(tile(items[i], { remove: true }));
+      mineEmpty.hidden = items.length > 0;
+    }, function () {});
+  }
+
+  var galFilter = "", galLast = null, galStale = true, galBusy = false;
+  var fBtns = document.querySelectorAll("[data-ph-f]");
+  function loadGal(reset) {
+    if (galBusy) return; galBusy = true;
+    if (reset) { galLast = null; galEl.textContent = ""; galEmpty.hidden = false; galEmpty.textContent = "Loading…"; galMore.hidden = true; }
+    rpc("photos_gallery", { p_event: galFilter || null, p_before: galLast, p_limit: 60 }).then(function (items) {
+      galBusy = false; galStale = false;
+      for (var i = 0; i < items.length; i++) galEl.appendChild(tile(items[i], { who: true }));
+      if (items.length) galLast = items[items.length - 1].created_at;
+      galMore.hidden = items.length < 60;
+      galEmpty.hidden = galEl.children.length > 0;
+      galEmpty.textContent = "Nothing here yet. Be the first to add a photo.";
+    }, function () { galBusy = false; galEmpty.hidden = false; galEmpty.textContent = "The gallery could not be loaded. Please try again in a moment."; });
+  }
+  for (var j = 0; j < fBtns.length; j++) fBtns[j].addEventListener("click", function () {
+    galFilter = this.getAttribute("data-ph-f");
+    for (var k = 0; k < fBtns.length; k++) fBtns[k].setAttribute("aria-pressed", fBtns[k] === this ? "true" : "false");
+    loadGal(true);
+  });
+  galMore.addEventListener("click", function () { loadGal(false); });
+
+  var mineLoaded = false;
+  function maybeLoad() {
+    var v = document.body.getAttribute("data-view");
+    if (v === "photos" && !mineLoaded) { mineLoaded = true; loadMine(); }
+    if (v === "gallery" && galStale) loadGal(true);
+  }
+  window.addEventListener("hashchange", function () { setTimeout(maybeLoad, 0); });
   maybeLoad();
 })();
 </script>
