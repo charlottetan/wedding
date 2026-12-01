@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Upload test</title>
+<style>
+  body { font: 16px/1.45 system-ui, sans-serif; margin: 0; padding: 20px; max-width: 560px; margin-inline: auto; color: #2b2330; background: #fbf8f5; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { margin: 6px 0 14px; color: #5d5263; }
+  label.pick { display: block; text-align: center; padding: 18px; border-radius: 12px; background: #6b3a5b; color: #fff; font-weight: 600; }
+  input[type=file] { position: absolute; left: -9999px; }
+  select { font: inherit; padding: 6px; margin-bottom: 14px; }
+  .f { background: #fff; border: 1px solid #e6dde4; border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+  .n { font-weight: 600; word-break: break-all; }
+  .s { font-size: 14px; color: #5d5263; }
+  .ok { color: #1f7a45; } .bad { color: #b3261e; }
+  progress { width: 100%; height: 8px; }
+  pre { font-size: 12px; white-space: pre-wrap; word-break: break-all; background: #f1ebee; padding: 10px; border-radius: 8px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<h1>Upload test</h1>
+<p>Test page for the guest upload feature. Files go to a private test bucket. Free-plan limit: 50 MB per file.</p>
+<select id="key">
+  <option value="pub">Key: publishable</option>
+  <option value="anon">Key: legacy anon</option>
+</select>
+<label class="pick">Add photos &amp; videos<input id="pick" type="file" multiple accept="image/*,video/*"></label>
+<div id="files"></div>
+<pre id="log"></pre>
+<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
+<script>
+(function () {
+  var ENDPOINT = "https://ridfiuzmxccenfcvlxbz.supabase.co/storage/v1/upload/resumable";
+  var BUCKET = "guest-upload-test";
+  var KEYS = {
+    pub: "sb_publishable_mJJV6-r7bI0qty9xZTTewg_fJQNzoXJ",
+    anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJpZGZpdXpteGNjZW5mY3ZseGJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMwMzUyNzYsImV4cCI6MjA5ODYxMTI3Nn0.vIj411f17xXmhMlHl6r_bQAaPGgxXV9udYbkkzhHN0E"
+  };
+  var logEl = document.getElementById("log"), list = document.getElementById("files");
+  function log(m) { logEl.textContent += new Date().toISOString().slice(11, 19) + " " + m + "\n"; }
+  function mb(n) { return (n / 1048576).toFixed(1) + " MB"; }
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
+  function ext(f) { var m = /\.([A-Za-z0-9]{1,5})$/.exec(f.name); return m ? m[1].toLowerCase() : "bin"; }
+
+  // Keep the screen awake while uploads run (iOS 16.4+, Android Chrome).
+  var lock = null, active = 0;
+  function wake() { if (active > 0 && navigator.wakeLock && !lock) navigator.wakeLock.request("screen").then(function (l) { lock = l; l.addEventListener("release", function () { lock = null; }); }).catch(function () {}); }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") wake(); });
+
+  function card(f) {
+    var d = document.createElement("div"); d.className = "f";
+    var n = document.createElement("div"); n.className = "n"; n.textContent = f.name + " (" + mb(f.size) + ", " + (f.type || "no type") + ")";
+    var p = document.createElement("progress"); p.max = 1; p.value = 0;
+    var s = document.createElement("div"); s.className = "s"; s.textContent = "Hashing…";
+    d.appendChild(n); d.appendChild(p); d.appendChild(s); list.appendChild(d);
+    return { p: p, s: s, set: function (t, c) { s.textContent = t; s.className = "s" + (c ? " " + c : ""); } };
+  }
+
+  function send(f) {
+    var ui = card(f), key = KEYS[document.getElementById("key").value];
+    log("picked " + f.name + " " + f.size + " bytes " + f.type);
+    // Whole-file SHA-256 is fine at 50 MB; the real page would stream-hash larger files.
+    f.arrayBuffer().then(function (b) { return crypto.subtle.digest("SHA-256", b); }).then(function (h) {
+      var name = "test/" + hex(h) + "." + ext(f);
+      log("sha256 path " + name);
+      ui.set("Uploading…");
+      active++; wake();
+      var up = new tus.Upload(f, {
+        endpoint: ENDPOINT,
+        retryDelays: [0, 1000, 3000, 5000, 10000, 20000],
+        headers: { authorization: "Bearer " + key, apikey: key },
+        uploadDataDuringCreation: true,
+        removeFingerprintOnSuccess: true,
+        chunkSize: 6 * 1024 * 1024,
+        metadata: { bucketName: BUCKET, objectName: name, contentType: f.type || "application/octet-stream", cacheControl: "3600" },
+        onProgress: function (sent, total) { ui.p.value = sent / total; ui.set("Uploading… " + mb(sent) + " of " + mb(total)); },
+        onSuccess: function () { active--; ui.p.value = 1; ui.set("Uploaded", "ok"); log("OK " + f.name); },
+        onError: function (e) {
+          active--;
+          var st = e.originalResponse ? e.originalResponse.getStatus() : 0, body = e.originalResponse ? e.originalResponse.getBody() : "";
+          if (st === 409) { ui.p.value = 1; ui.set("Already uploaded (duplicate skipped)", "ok"); }
+          else if (st === 413) ui.set("Too large for the current plan (50 MB)", "bad");
+          else ui.set("Failed: " + (st || "network") + " " + body, "bad");
+          log("ERR " + f.name + " status=" + st + " body=" + body + " msg=" + e.message);
+        }
+      });
+      up.findPreviousUploads().then(function (prev) {
+        if (prev.length) { log("resuming previous upload for " + f.name); up.resumeFromPreviousUpload(prev[0]); }
+        up.start();
+      });
+    }).catch(function (e) { ui.set("Could not read file: " + e.message, "bad"); log("READ ERR " + f.name + " " + e.message); });
+  }
+
+  document.getElementById("pick").addEventListener("change", function (e) {
+    Array.prototype.forEach.call(e.target.files, send);
+    e.target.value = "";
+  });
+  log("ready, UA " + navigator.userAgent);
+})();
+</script>
+</body>
+</html>
