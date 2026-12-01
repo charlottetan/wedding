@@ -11,7 +11,6 @@
   p { margin: 6px 0 14px; color: #5d5263; }
   label.pick { display: block; text-align: center; padding: 18px; border-radius: 12px; background: #6b3a5b; color: #fff; font-weight: 600; }
   input[type=file] { position: absolute; left: -9999px; }
-  select { font: inherit; padding: 6px; margin-bottom: 14px; }
   .f { background: #fff; border: 1px solid #e6dde4; border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
   .n { font-weight: 600; word-break: break-all; }
   .s { font-size: 14px; color: #5d5263; }
@@ -23,10 +22,6 @@
 <body>
 <h1>Upload test</h1>
 <p>Test page for the guest upload feature. Files go to a private test bucket. Free-plan limit: 50 MB per file.</p>
-<select id="key">
-  <option value="pub">Key: publishable</option>
-  <option value="anon">Key: legacy anon</option>
-</select>
 <label class="pick">Add photos &amp; videos<input id="pick" type="file" multiple accept="image/*,video/*"></label>
 <div id="files"></div>
 <pre id="log"></pre>
@@ -35,10 +30,7 @@
 (function () {
   var ENDPOINT = "https://ridfiuzmxccenfcvlxbz.supabase.co/storage/v1/upload/resumable";
   var BUCKET = "guest-upload-test";
-  var KEYS = {
-    pub: "sb_publishable_mJJV6-r7bI0qty9xZTTewg_fJQNzoXJ",
-    anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJpZGZpdXpteGNjZW5mY3ZseGJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMwMzUyNzYsImV4cCI6MjA5ODYxMTI3Nn0.vIj411f17xXmhMlHl6r_bQAaPGgxXV9udYbkkzhHN0E"
-  };
+  var KEY = "sb_publishable_mJJV6-r7bI0qty9xZTTewg_fJQNzoXJ";
   var logEl = document.getElementById("log"), list = document.getElementById("files");
   function log(m) { logEl.textContent += new Date().toISOString().slice(11, 19) + " " + m + "\n"; }
   function mb(n) { return (n / 1048576).toFixed(1) + " MB"; }
@@ -60,7 +52,7 @@
   }
 
   function send(f) {
-    var ui = card(f), key = KEYS[document.getElementById("key").value];
+    var ui = card(f), key = KEY;
     log("picked " + f.name + " " + f.size + " bytes " + f.type);
     // Whole-file SHA-256 is fine at 50 MB; the real page would stream-hash larger files.
     f.arrayBuffer().then(function (b) { return crypto.subtle.digest("SHA-256", b); }).then(function (h) {
